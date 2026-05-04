@@ -33,31 +33,36 @@
 \newcommand{\MarginL}{0.25in}    % page left margin to first badge
 \newcommand{\MarginT}{1in}       % page top margin to first badge
 
+\newcommand{\plrnamebar}[2]{%
+  \node[anchor=center, fill=plrred, text=white,
+        text width=\BadgeW, align=center,
+        inner xsep=0pt, inner ysep=10pt,
+        font=\fontsize{30pt}{34pt}\bfseries\rmfamily]
+    at (2in,1.5in) {#1\\[2pt]#2};%
+}
+
 % --- A single badge drawn at tikz origin (0,0)..(4in,3in) ---
 % #1 First, #2 Last, #3 Institution, #4 Pronouns
 \newcommand{\drawbadge}[4]{%
   \ifdraft
     \draw[gray!70, thick] (0,0) rectangle (\BadgeW,\BadgeH);
   \fi
-  % top: red banner bar with white "MI ⊢ PLR" and vertical "2026"
-  \fill[plrred] (0,2.325in) rectangle (\BadgeW,3in);
-  \node[anchor=center, text=white,
-        font=\fontsize{42pt}{42pt}\rmfamily]
-    at (1.85in,2.6625in) {MI\raisebox{-0.00em}{\scalebox{1.5}[1.2]{$\vdash$}}PLR};
-  \node[anchor=center, text=white, rotate=90,
-        font=\Large\bfseries\rmfamily]
-    at (3.0in,2.6625in) {2026};
-  \node[anchor=center, text width=3.8in, align=center,
-        font=\fontsize{30pt}{34pt}\rmfamily]
-    at (2in,1.5in) {#1\\[2pt]#2};
-  \def\tmppronouns{#4}%
+  % top: PLR banner image
+  \node[anchor=north, inner sep=0pt] at (2in,2.85in)
+    {\includegraphics[width=2.5in]{plr-banner.png}};
+  % name on red bar with white text (only if a name is provided)
+  \edef\tmpname{#1#2}%
+  \ifx\tmpname\empty\else
+    \plrnamebar{#1}{#2}%
+  \fi
+  \edef\tmppronouns{#4}%
   \ifx\tmppronouns\empty\else
     \node[anchor=center, text width=3.7in, align=center,
           font=\Large\itshape\rmfamily]
-      at (2in,0.78in) {#4};
+      at (2in,0.68in) {#4};
   \fi
-  \node[anchor=south, text width=3.7in, align=center,
-        font=\LARGE\rmfamily] at (2in,0.15in) {#3};
+  \node[anchor=center, text width=3.7in, align=center,
+        font=\Large\rmfamily] at (2in,0.3in) {#3};
 }
 
 % --- Buffer for 6 entries; emit a page when full ---
