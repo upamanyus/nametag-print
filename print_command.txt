@@ -1,0 +1,4 @@
+This is what I run on e.g. login.csail.mit.edu (after copying nametags.pdf into
+a /tmp/whatever/ directory):
+
+lpr -P xerox9 -o PageSize=Letter -o InputSlot=Tray5 -o MediaType=HeavyweightCardstock -o Duplex=DuplexNoTumble nametags.pdf
