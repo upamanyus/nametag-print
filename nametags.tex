@@ -21,7 +21,7 @@
 
 % Toggle cut-guide outlines: \drafttrue to show, \draftfalse to hide
 \newif\ifdraft
-\drafttrue
+\draftfalse
 
 \definecolor{plrblue}{HTML}{1F3A93}
 \definecolor{plrgray}{HTML}{555555}
@@ -34,9 +34,11 @@
 \newcommand{\MarginT}{1in}       % page top margin to first badge
 
 \newcommand{\plrnamebar}[2]{%
-  \node[anchor=center, fill=plrred, text=white,
-        text width=\BadgeW, align=center,
-        inner xsep=0pt, inner ysep=10pt,
+  % Fixed-height red band — not sized by text, so descenders don't affect it
+  \fill[plrred] (-0.15in,1.0in) rectangle (4.15in,2.0in);
+  \node[anchor=center, text=white,
+        text width=4.3in, align=center,
+        inner sep=0pt,
         font=\fontsize{30pt}{34pt}\bfseries\rmfamily]
     at (2in,1.5in) {#1\\[2pt]#2};%
 }
@@ -86,8 +88,8 @@
 \newcommand{\getf}[2]{\csname plr@#1@\romannumeral#2\endcsname}
 
 \newcommand{\emitpage}{%
+  % --- Front page ---
   \noindent\begin{tikzpicture}[remember picture, overlay, x=1in, y=1in]
-    % grid positions (col,row) for slots 1..6 -- row 0 is top
     \foreach \s/\col/\row in {1/0/0, 2/1/0, 3/0/1, 4/1/1, 5/0/2, 6/1/2}{%
       \begin{scope}[shift={($(current page.north west)+(\MarginL + \col*4in,
                             -\MarginT - \row*3in - 3in)$)}]
@@ -100,8 +102,22 @@
     }
   \end{tikzpicture}%
   \newpage
+  % --- Back page: columns swapped so badges align when flipped horizontally ---
+  % Front col0 (left) becomes col1 (right) on back, and vice versa.
+  \noindent\begin{tikzpicture}[remember picture, overlay, x=1in, y=1in]
+    \foreach \s/\col/\row in {2/0/0, 1/1/0, 4/0/1, 3/1/1, 6/0/2, 5/1/2}{%
+      \begin{scope}[shift={($(current page.north west)+(\MarginL + \col*4in,
+                            -\MarginT - \row*3in - 3in)$)}]
+        \drawbadge
+          {\csname plr@F@\romannumeral\s\endcsname}
+          {\csname plr@L@\romannumeral\s\endcsname}
+          {\csname plr@I@\romannumeral\s\endcsname}
+          {\csname plr@P@\romannumeral\s\endcsname}
+      \end{scope}
+    }
+  \end{tikzpicture}%
+  \newpage
   \setcounter{slot}{0}%
-  % clear stored fields so a partial final page draws blanks
   \foreach \s in {1,2,3,4,5,6}{%
     \expandafter\gdef\csname plr@F@\romannumeral\s\endcsname{}%
     \expandafter\gdef\csname plr@L@\romannumeral\s\endcsname{}%
